@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c2185b" />
+  <title>Mukku — Women Safety SOS</title>
+  <meta name="description" content="Mukku — a personal safety tool for anywhere in the world. Send an instant SOS with your live location to your emergency contacts and reach local helplines in one tap." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="#sos" class="brand">
+      <span class="brand-mark" aria-hidden="true">🛡️</span>
+      <span class="brand-name">Mukku</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#sos">SOS</a>
+      <a href="#contacts">Contacts</a>
+      <a href="#helplines">Helplines</a>
+      <a href="#tips">Safety Tips</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / SOS -->
+    <section id="sos" class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="kicker">Your safety, one tap away — anywhere in the world</p>
+        <h1 id="hero-title">In an emergency, hold&nbsp;SOS</h1>
+        <p class="hero-sub">
+          Mukku captures your live location and alerts your saved emergency
+          contacts instantly — then helps you call for help wherever you are.
+        </p>
+
+        <button id="sosBtn" class="sos-button" type="button" aria-describedby="sosHint">
+          <span class="sos-ring" aria-hidden="true"></span>
+          <span class="sos-fill" aria-hidden="true"></span>
+          <span class="sos-label">SOS</span>
+          <span class="sos-press">Press &amp; hold</span>
+        </button>
+        <p id="sosHint" class="sos-hint">Hold for 2 seconds to send your alert.</p>
+
+        <div id="sosStatus" class="sos-status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="quick" aria-label="Quick actions">
+      <a class="quick-card call" id="quickEmergency" href="tel:112">
+        <span class="quick-ico" aria-hidden="true">📞</span>
+        <span class="quick-txt"><strong id="quickEmergencyNum">Call 112</strong><small>Local emergency</small></span>
+      </a>
+      <button class="quick-card loc" id="shareLocBtn" type="button">
+        <span class="quick-ico" aria-hidden="true">📍</span>
+        <span class="quick-txt"><strong>Share location</strong><small>Copy a maps link</small></span>
+      </button>
+      <a class="quick-card women" id="quickWomen" href="#helplines">
+        <span class="quick-ico" aria-hidden="true">💜</span>
+        <span class="quick-txt"><strong id="quickWomenNum">Women helpline</strong><small>See helplines</small></span>
+      </a>
+    </section>
+
+    <!-- EMERGENCY CONTACTS -->
+    <section id="contacts" class="block">
+      <div class="block-head">
+        <h2>Emergency contacts</h2>
+        <p>These people get your SOS alert and location. Saved only on this device.</p>
+      </div>
+
+      <form id="contactForm" class="contact-form" autocomplete="on">
+        <div class="field">
+          <label for="cName">Name</label>
+          <input id="cName" name="name" type="text" placeholder="e.g. Mom" required />
+        </div>
+        <div class="field">
+          <label for="cPhone">Phone (with country code)</label>
+          <input id="cPhone" name="phone" type="tel" placeholder="e.g. +1 415 555 0123"
+                 pattern="[+0-9 \-]{7,18}" required />
+        </div>
+        <button type="submit" class="btn-primary">Add contact</button>
+      </form>
+
+      <ul id="contactList" class="contact-list" aria-live="polite"></ul>
+      <p id="contactEmpty" class="empty-note">No contacts yet. Add at least one so your SOS can reach someone.</p>
+    </section>
+
+    <!-- HELPLINES -->
+    <section id="helplines" class="block">
+      <div class="block-head">
+        <h2>Local helplines</h2>
+        <p>Tap any number to call. Pick your country if it isn't detected correctly.</p>
+      </div>
+
+      <div class="country-row">
+        <label for="countrySelect">Country</label>
+        <select id="countrySelect" aria-label="Select your country"></select>
+      </div>
+
+      <ul id="helplineGrid" class="helpline-grid" aria-live="polite"></ul>
+
+      <p class="universal-note">
+        🌍 <strong>112</strong> and <strong>911</strong> connect to emergency services
+        in many countries even if not listed above.
+      </p>
+    </section>
+
+    <!-- TIPS -->
+    <section id="tips" class="block">
+      <div class="block-head">
+        <h2>Safety tips</h2>
+      </div>
+      <ul class="tips">
+        <li>Share your live trip with someone when travelling alone, especially at night.</li>
+        <li>Trust your instincts — if a place or person feels wrong, leave.</li>
+        <li>Add this page to your home screen so it's one tap away.</li>
+        <li>Note a taxi/rideshare's plate or driver details and share them before you set off.</li>
+        <li>Keep your phone charged; carry a power bank on long days out.</li>
+        <li>Stay in well-lit, populated areas and walk with confidence.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Mukku</strong> — built for personal safety, worldwide.</p>
+    <p class="disclaimer">
+      This is a self-help tool, not a substitute for emergency services. In a
+      real emergency, call your local emergency number immediately. Alerts are
+      sent from your own phone and your data stays on this device — Mukku does
+      not store anything on any server.
+    </p>
+  </footer>
+
+  <!-- SOS SEND SHEET -->
+  <div id="sendSheet" class="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <h3 id="sheetTitle">Send your SOS alert</h3>
+      <p class="sheet-loc" id="sheetLoc">Locating you…</p>
+      <p class="sheet-msg-label">Message preview</p>
+      <textarea id="sheetMsg" class="sheet-msg" rows="4" readonly></textarea>
+      <div id="sheetContacts" class="sheet-contacts"></div>
+      <div class="sheet-actions">
+        <a id="sendSms" class="btn-primary sms" href="#">Send via SMS</a>
+        <button id="copyAlert" class="btn-secondary" type="button">Copy message</button>
+      </div>
+      <button id="closeSheet" class="sheet-close" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <script src="countries.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

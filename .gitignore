@@ -1,0 +1,12 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Dependencies (none yet, but just in case)
+node_modules/

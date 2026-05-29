@@ -1,0 +1,88 @@
+// Mukku — curated emergency & women-helpline numbers by country.
+// Fully offline: no API calls. Numbers are best-effort public emergency lines.
+// Fields: code (ISO-3166-1 alpha-2), name, flag (emoji), emergency, police,
+// ambulance, women (women/distress helpline). Use "" when no distinct number.
+// "112" and "911" work in many regions regardless of the table below.
+
+const COUNTRIES = [
+  { code: "US", name: "United States",      flag: "🇺🇸", emergency: "911",  police: "911",  ambulance: "911",  women: "1-800-799-7233" },
+  { code: "CA", name: "Canada",             flag: "🇨🇦", emergency: "911",  police: "911",  ambulance: "911",  women: "1-800-799-7233" },
+  { code: "GB", name: "United Kingdom",     flag: "🇬🇧", emergency: "999",  police: "999",  ambulance: "999",  women: "0808-2000-247" },
+  { code: "IE", name: "Ireland",            flag: "🇮🇪", emergency: "112",  police: "112",  ambulance: "112",  women: "1800-341-900" },
+  { code: "IN", name: "India",              flag: "🇮🇳", emergency: "112",  police: "100",  ambulance: "108",  women: "1091" },
+  { code: "PK", name: "Pakistan",           flag: "🇵🇰", emergency: "15",   police: "15",   ambulance: "1122", women: "1099" },
+  { code: "BD", name: "Bangladesh",         flag: "🇧🇩", emergency: "999",  police: "999",  ambulance: "999",  women: "109" },
+  { code: "LK", name: "Sri Lanka",          flag: "🇱🇰", emergency: "119",  police: "119",  ambulance: "1990", women: "1938" },
+  { code: "NP", name: "Nepal",              flag: "🇳🇵", emergency: "100",  police: "100",  ambulance: "102",  women: "1145" },
+  { code: "AU", name: "Australia",          flag: "🇦🇺", emergency: "000",  police: "000",  ambulance: "000",  women: "1800-737-732" },
+  { code: "NZ", name: "New Zealand",        flag: "🇳🇿", emergency: "111",  police: "111",  ambulance: "111",  women: "0800-456-450" },
+  { code: "ZA", name: "South Africa",       flag: "🇿🇦", emergency: "10111",police: "10111",ambulance: "10177",women: "0800-150-150" },
+  { code: "NG", name: "Nigeria",            flag: "🇳🇬", emergency: "112",  police: "112",  ambulance: "112",  women: "" },
+  { code: "KE", name: "Kenya",              flag: "🇰🇪", emergency: "999",  police: "999",  ambulance: "999",  women: "1195" },
+  { code: "GH", name: "Ghana",              flag: "🇬🇭", emergency: "112",  police: "191",  ambulance: "193",  women: "" },
+  { code: "EG", name: "Egypt",              flag: "🇪🇬", emergency: "122",  police: "122",  ambulance: "123",  women: "15115" },
+  { code: "BR", name: "Brazil",             flag: "🇧🇷", emergency: "190",  police: "190",  ambulance: "192",  women: "180" },
+  { code: "MX", name: "Mexico",             flag: "🇲🇽", emergency: "911",  police: "911",  ambulance: "911",  women: "911" },
+  { code: "AR", name: "Argentina",          flag: "🇦🇷", emergency: "911",  police: "911",  ambulance: "107",  women: "144" },
+  { code: "CL", name: "Chile",              flag: "🇨🇱", emergency: "133",  police: "133",  ambulance: "131",  women: "1455" },
+  { code: "CO", name: "Colombia",           flag: "🇨🇴", emergency: "123",  police: "123",  ambulance: "125",  women: "155" },
+  { code: "DE", name: "Germany",            flag: "🇩🇪", emergency: "112",  police: "110",  ambulance: "112",  women: "08000-116-016" },
+  { code: "FR", name: "France",             flag: "🇫🇷", emergency: "112",  police: "17",   ambulance: "15",   women: "3919" },
+  { code: "ES", name: "Spain",              flag: "🇪🇸", emergency: "112",  police: "091",  ambulance: "112",  women: "016" },
+  { code: "IT", name: "Italy",              flag: "🇮🇹", emergency: "112",  police: "113",  ambulance: "118",  women: "1522" },
+  { code: "PT", name: "Portugal",           flag: "🇵🇹", emergency: "112",  police: "112",  ambulance: "112",  women: "800-202-148" },
+  { code: "NL", name: "Netherlands",        flag: "🇳🇱", emergency: "112",  police: "112",  ambulance: "112",  women: "0800-2000" },
+  { code: "BE", name: "Belgium",            flag: "🇧🇪", emergency: "112",  police: "101",  ambulance: "112",  women: "1712" },
+  { code: "SE", name: "Sweden",             flag: "🇸🇪", emergency: "112",  police: "112",  ambulance: "112",  women: "020-50-50-50" },
+  { code: "NO", name: "Norway",             flag: "🇳🇴", emergency: "112",  police: "112",  ambulance: "113",  women: "116-006" },
+  { code: "DK", name: "Denmark",            flag: "🇩🇰", emergency: "112",  police: "114",  ambulance: "112",  women: "1888" },
+  { code: "FI", name: "Finland",            flag: "🇫🇮", emergency: "112",  police: "112",  ambulance: "112",  women: "080-005-005" },
+  { code: "PL", name: "Poland",             flag: "🇵🇱", emergency: "112",  police: "997",  ambulance: "999",  women: "800-120-002" },
+  { code: "CH", name: "Switzerland",        flag: "🇨🇭", emergency: "112",  police: "117",  ambulance: "144",  women: "0848-08-08-08" },
+  { code: "AT", name: "Austria",            flag: "🇦🇹", emergency: "112",  police: "133",  ambulance: "144",  women: "0800-222-555" },
+  { code: "GR", name: "Greece",             flag: "🇬🇷", emergency: "112",  police: "100",  ambulance: "166",  women: "15900" },
+  { code: "RU", name: "Russia",             flag: "🇷🇺", emergency: "112",  police: "102",  ambulance: "103",  women: "8-800-7000-600" },
+  { code: "TR", name: "Türkiye",            flag: "🇹🇷", emergency: "112",  police: "155",  ambulance: "112",  women: "183" },
+  { code: "UA", name: "Ukraine",            flag: "🇺🇦", emergency: "112",  police: "102",  ambulance: "103",  women: "1547" },
+  { code: "AE", name: "United Arab Emirates",flag:"🇦🇪", emergency: "999",  police: "999",  ambulance: "998",  women: "800-7283" },
+  { code: "SA", name: "Saudi Arabia",       flag: "🇸🇦", emergency: "911",  police: "999",  ambulance: "997",  women: "1919" },
+  { code: "IL", name: "Israel",             flag: "🇮🇱", emergency: "112",  police: "100",  ambulance: "101",  women: "1202" },
+  { code: "JP", name: "Japan",              flag: "🇯🇵", emergency: "110",  police: "110",  ambulance: "119",  women: "0570-070-810" },
+  { code: "KR", name: "South Korea",        flag: "🇰🇷", emergency: "112",  police: "112",  ambulance: "119",  women: "1366" },
+  { code: "CN", name: "China",              flag: "🇨🇳", emergency: "110",  police: "110",  ambulance: "120",  women: "12338" },
+  { code: "SG", name: "Singapore",          flag: "🇸🇬", emergency: "999",  police: "999",  ambulance: "995",  women: "1800-777-5555" },
+  { code: "MY", name: "Malaysia",           flag: "🇲🇾", emergency: "999",  police: "999",  ambulance: "999",  women: "15999" },
+  { code: "TH", name: "Thailand",           flag: "🇹🇭", emergency: "191",  police: "191",  ambulance: "1669", women: "1300" },
+  { code: "ID", name: "Indonesia",          flag: "🇮🇩", emergency: "112",  police: "110",  ambulance: "118",  women: "129" },
+  { code: "PH", name: "Philippines",        flag: "🇵🇭", emergency: "911",  police: "911",  ambulance: "911",  women: "1343" },
+  { code: "VN", name: "Vietnam",            flag: "🇻🇳", emergency: "113",  police: "113",  ambulance: "115",  women: "1900-969-680" }
+];
+
+// Universal fallback shown when a country can't be matched.
+const UNIVERSAL = { code: "XX", name: "International", flag: "🌍", emergency: "112", police: "112", ambulance: "112", women: "" };
+
+// Minimal timezone -> country map for offline auto-detection.
+const TZ_TO_COUNTRY = {
+  "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US",
+  "America/Los_Angeles": "US", "America/Phoenix": "US", "America/Anchorage": "US",
+  "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA",
+  "Europe/London": "GB", "Europe/Dublin": "IE",
+  "Asia/Kolkata": "IN", "Asia/Calcutta": "IN", "Asia/Karachi": "PK",
+  "Asia/Dhaka": "BD", "Asia/Colombo": "LK", "Asia/Kathmandu": "NP",
+  "Australia/Sydney": "AU", "Australia/Melbourne": "AU", "Australia/Perth": "AU",
+  "Australia/Brisbane": "AU", "Pacific/Auckland": "NZ",
+  "Africa/Johannesburg": "ZA", "Africa/Lagos": "NG", "Africa/Nairobi": "KE",
+  "Africa/Accra": "GH", "Africa/Cairo": "EG",
+  "America/Sao_Paulo": "BR", "America/Mexico_City": "MX",
+  "America/Argentina/Buenos_Aires": "AR", "America/Santiago": "CL", "America/Bogota": "CO",
+  "Europe/Berlin": "DE", "Europe/Paris": "FR", "Europe/Madrid": "ES",
+  "Europe/Rome": "IT", "Europe/Lisbon": "PT", "Europe/Amsterdam": "NL",
+  "Europe/Brussels": "BE", "Europe/Stockholm": "SE", "Europe/Oslo": "NO",
+  "Europe/Copenhagen": "DK", "Europe/Helsinki": "FI", "Europe/Warsaw": "PL",
+  "Europe/Zurich": "CH", "Europe/Vienna": "AT", "Europe/Athens": "GR",
+  "Europe/Moscow": "RU", "Europe/Istanbul": "TR", "Europe/Kiev": "UA", "Europe/Kyiv": "UA",
+  "Asia/Dubai": "AE", "Asia/Riyadh": "SA", "Asia/Jerusalem": "IL",
+  "Asia/Tokyo": "JP", "Asia/Seoul": "KR", "Asia/Shanghai": "CN",
+  "Asia/Singapore": "SG", "Asia/Kuala_Lumpur": "MY", "Asia/Bangkok": "TH",
+  "Asia/Jakarta": "ID", "Asia/Manila": "PH", "Asia/Ho_Chi_Minh": "VN"
+};
